@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import CardMenuBtnPlay from "@/src/components/CardMenuBtn/CardMenuBtn";
 import CardMenuBtnTactics from "@/src/components/CardMenuBtn/CardMenuBtnTactics";
@@ -69,9 +70,9 @@ export default function Home() {
           {activeTab === "menu" && (
             <>
               <div className="card-block">
-                <div onClick={() => setActiveTab("game")}>
+                <Link href="/game">
                   <CardMenuBtnPlay />
-                </div>
+                </Link>
                 <div onClick={() => setActiveTab("tactics")}>
                   <CardMenuBtnTactics />
                 </div>

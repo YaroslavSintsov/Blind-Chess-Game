@@ -1,0 +1,145 @@
+.page {
+  min-height: 100vh;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: minmax(232px, 320px) minmax(0, 480px);
+  align-items: start;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 32px);
+  flex: 1;
+}
+
+.panel {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  padding: clamp(14px, 2.5vw, 24px);
+  border-radius: 20px;
+  background: #353535;
+}
+
+.panel h1,
+.panel h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.controls {
+  display: grid;
+  gap: 6px;
+}
+
+.controls input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #837d96;
+  border-radius: 8px;
+  background: #252525;
+}
+
+.panel button {
+  padding: 8px 12px;
+  border: 1px solid #837d96;
+  border-radius: 8px;
+  background: #494258;
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.panel :is(button, input):focus-visible {
+  outline: 2px solid #d5bcfa;
+  outline-offset: 3px;
+}
+
+.notice {
+  color: #ffcebe;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.square {
+  position: relative;
+}
+
+.light {
+  background: #e7e2ee;
+}
+
+.dark {
+  background: #514966;
+}
+
+.rank,
+.file {
+  position: absolute;
+  font:
+    700 0.75rem ui-monospace,
+    monospace;
+  color: #f7f3ff;
+}
+
+.light span {
+  color: #423953;
+}
+
+.rank {
+  top: 3px;
+  left: 4px;
+}
+
+.file {
+  right: 4px;
+  bottom: 3px;
+}
+
+.history {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6ch, 1fr));
+  gap: 6px 24px;
+  max-height: 13rem;
+  overflow-y: auto;
+  list-style: decimal;
+  padding-left: 24px;
+}
+
+@media (max-width: 1050px) {
+  .page {
+    display: block;
+  }
+
+  .page > aside {
+    width: 100%;
+    height: auto;
+    padding: 16px;
+  }
+
+  .page > aside > div {
+    gap: 12px;
+  }
+
+  .page > aside button {
+    width: auto;
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
